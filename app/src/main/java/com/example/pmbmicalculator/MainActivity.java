@@ -1,8 +1,5 @@
 package com.example.pmbmicalculator;
 
-
-
-
 import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
 import android.view.View;
@@ -19,48 +16,66 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        height = (EditText) findViewById(R.id.height);
-        weight = (EditText) findViewById(R.id.weight);
-        result = (TextView) findViewById(R.id.result);
+        height = findViewById(R.id.height);
+        weight = findViewById(R.id.weight);
+        result = findViewById(R.id.result);
     }
 
-    public void calculateBMI(View v) {
-        String heightStr = height.getText().toString();
-        String weightStr = weight.getText().toString();
+    public void calculateBMI(View view) {
+        Double heightCm = readPositiveNumber(height, R.string.invalid_height);
+        Double weightKg = readPositiveNumber(weight, R.string.invalid_weight);
 
-        if (heightStr != null && !"".equals(heightStr)
-                && weightStr != null  &&  !"".equals(weightStr)) {
-            float heightValue = Float.parseFloat(heightStr) / 100;
-            float weightValue = Float.parseFloat(weightStr);
+        if (heightCm == null || weightKg == null) {
+            result.setText("");
+            return;
+        }
 
-            float bmi = weightValue / (heightValue * heightValue);
+        double bmi = BmiCalculator.calculate(weightKg, heightCm);
+        int categoryLabel = categoryLabel(BmiCalculator.categoryFor(bmi));
+        result.setText(getString(
+                R.string.bmi_result,
+                bmi,
+                getString(categoryLabel)
+        ));
+    }
 
-            displayBMI(bmi);
+    private Double readPositiveNumber(EditText input, int errorMessage) {
+        String value = input.getText().toString().trim();
+        if (value.isEmpty()) {
+            input.setError(getString(errorMessage));
+            return null;
+        }
+
+        try {
+            double parsedValue = Double.parseDouble(value);
+            if (parsedValue <= 0 || Double.isNaN(parsedValue) || Double.isInfinite(parsedValue)) {
+                input.setError(getString(errorMessage));
+                return null;
+            }
+            input.setError(null);
+            return parsedValue;
+        } catch (NumberFormatException exception) {
+            input.setError(getString(errorMessage));
+            return null;
         }
     }
 
-    private void displayBMI(float bmi) {
-        String bmiLabel = "";
-
-        if (Float.compare(bmi, 15f) <= 0) {
-            bmiLabel = getString(R.string.very_severely_underweight);
-        } else if (Float.compare(bmi, 15f) > 0  &&  Float.compare(bmi, 16f) <= 0) {
-            bmiLabel = getString(R.string.severely_underweight);
-        } else if (Float.compare(bmi, 16f) > 0  &&  Float.compare(bmi, 18.5f) <= 0) {
-            bmiLabel = getString(R.string.underweight);
-        } else if (Float.compare(bmi, 18.5f) > 0  &&  Float.compare(bmi, 25f) <= 0) {
-            bmiLabel = getString(R.string.normal);
-        } else if (Float.compare(bmi, 25f) > 0  &&  Float.compare(bmi, 30f) <= 0) {
-            bmiLabel = getString(R.string.overweight);
-        } else if (Float.compare(bmi, 30f) > 0  &&  Float.compare(bmi, 35f) <= 0) {
-            bmiLabel = getString(R.string.obese_class_i);
-        } else if (Float.compare(bmi, 35f) > 0  &&  Float.compare(bmi, 40f) <= 0) {
-            bmiLabel = getString(R.string.obese_class_ii);
-        } else {
-            bmiLabel = getString(R.string.obese_class_iii);
+    private int categoryLabel(BmiCalculator.Category category) {
+        switch (category) {
+            case UNDERWEIGHT:
+                return R.string.underweight;
+            case HEALTHY_WEIGHT:
+                return R.string.healthy_weight;
+            case OVERWEIGHT:
+                return R.string.overweight;
+            case OBESITY_CLASS_I:
+                return R.string.obesity_class_i;
+            case OBESITY_CLASS_II:
+                return R.string.obesity_class_ii;
+            case OBESITY_CLASS_III:
+                return R.string.obesity_class_iii;
+            default:
+                throw new IllegalStateException("Unsupported BMI category: " + category);
         }
-
-        bmiLabel = bmi + "\n\n" + bmiLabel;
-        result.setText(bmiLabel);
     }
 }

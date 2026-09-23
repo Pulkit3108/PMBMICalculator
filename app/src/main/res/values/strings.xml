@@ -1,17 +1,17 @@
 <resources>
+    <string name="app_name">BMI Calculator</string>
+    <string name="weight">Weight (kg)</string>
+    <string name="height">Height (cm)</string>
+    <string name="calculate_bmi">Calculate BMI</string>
+    <string name="invalid_weight">Enter a positive weight in kilograms</string>
+    <string name="invalid_height">Enter a positive height in centimeters</string>
+    <string name="bmi_result">BMI: %1$.1f\n\n%2$s</string>
+    <string name="bmi_disclaimer">For adults age 20 and older. BMI is a screening estimate, not a medical diagnosis.</string>
 
-    <string name="app_name">BMI CALC</string>
-    <string name="weight">Weight</string>
-    <string name="height">Height</string>
-    <string name="calculateBMI">Calculate BMI</string>
-
-    <string name="very_severely_underweight">Very Severly Underweight</string>
-    <string name="severely_underweight">Severly Underweight</string>
     <string name="underweight">Underweight</string>
-    <string name="normal">Normal</string>
+    <string name="healthy_weight">Healthy weight</string>
     <string name="overweight">Overweight</string>
-    <string name="obese_class_i">Obese Class I (Moderately Obese)</string>
-    <string name="obese_class_ii">Obese Class II (Severly Obese)</string>
-    <string name="obese_class_iii">Obese Class III (Very Severly Obese)</string>
-
+    <string name="obesity_class_i">Class 1 obesity</string>
+    <string name="obesity_class_ii">Class 2 obesity</string>
+    <string name="obesity_class_iii">Class 3 obesity</string>
 </resources>

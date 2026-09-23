@@ -1,1 +1,25 @@
+# Android Studio and IntelliJ
+.idea/
+*.iml
 
+# Eclipse
+.project
+.settings/
+
+# Gradle and Android build output
+.gradle/
+build/
+.externalNativeBuild/
+.cxx/
+captures/
+
+# Machine-local Android configuration
+local.properties
+
+# Generated release packages
+*.apk
+*.aab
+app/release/
+
+# Operating-system files
+.DS_Store
