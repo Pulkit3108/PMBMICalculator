@@ -30,7 +30,13 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        double bmi = BmiCalculator.calculate(weightKg, heightCm);
+        double bmi;
+        try {
+            bmi = BmiCalculator.calculate(weightKg, heightCm);
+        } catch (IllegalArgumentException invalidMeasurement) {
+            result.setText(R.string.invalid_measurements);
+            return;
+        }
         int categoryLabel = categoryLabel(BmiCalculator.categoryFor(bmi));
         result.setText(getString(
                 R.string.bmi_result,

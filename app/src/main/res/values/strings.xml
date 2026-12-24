@@ -14,4 +14,5 @@
     <string name="obesity_class_i">Class 1 obesity</string>
     <string name="obesity_class_ii">Class 2 obesity</string>
     <string name="obesity_class_iii">Class 3 obesity</string>
+    <string name="invalid_measurements">Check your measurements and units.</string>
 </resources>

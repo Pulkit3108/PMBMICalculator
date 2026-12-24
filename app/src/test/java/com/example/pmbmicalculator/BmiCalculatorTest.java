@@ -37,4 +37,14 @@ public class BmiCalculatorTest {
     public void categoryRejectsNonPositiveBmi() {
         BmiCalculator.categoryFor(0.0);
     }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void rejectsOverflowFromSmallHeight() {
+        BmiCalculator.calculate(70, Double.MIN_VALUE);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void rejectsUnderflowFromLargeHeight() {
+        BmiCalculator.calculate(70, Double.MAX_VALUE);
+    }
 }

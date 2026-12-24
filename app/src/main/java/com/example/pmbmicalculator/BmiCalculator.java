@@ -19,7 +19,9 @@ final class BmiCalculator {
         requirePositiveFinite(heightCm, "Height");
 
         double heightMeters = heightCm / 100.0;
-        return weightKg / (heightMeters * heightMeters);
+        double result = weightKg / (heightMeters * heightMeters);
+        requirePositiveFinite(result, "BMI");
+        return result;
     }
 
     static Category categoryFor(double bmi) {
